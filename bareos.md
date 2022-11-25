@@ -389,4 +389,3 @@ URL prefix for apt repo.
 - **postgresql_become_user: postgres** *[Default: postgres]*: PostgreSQL become user to init Bareos database.
 - **init_bareos_database** *[Default: False]*: Call database and tables creation scripts. Required for old versions of
 Bareos or CentOS, because install scripts inside the packages are different.
-
