@@ -297,7 +297,7 @@ bareos-dir, bareos-sd, bareos-fd and Bareos Web UI (by restart Apache web server
 Role Variables
 --------------
 
-#### Main role variables:
+#### Main role variables
 
 - **role_action** *[Default: install, possible values: install/uninstall/access/add_client/copy_configs]*: Role action
 to be performed: install or uninstall Bareos components, create user profile to access Bareos Web UI (access), add
@@ -314,11 +314,11 @@ install.
 (for example, if you with to use local or another repo).
 - **debug_mode** *[Default: False]*: Verbose output.
 
-#### Firewall related variables:
+#### Firewall related variables
 
 - **firewall_control** *[Default: True]*: Add firewall rules for firewalld and ufw.
 
-#### Bareos related variables:
+#### Bareos related variables
 
 - **cleanup_storage_files** *[Default: True]*: Cleanup Bareos storage files on install or uninstall. Please keep in mind
 these files are useless without an indexes stored in the database.
@@ -361,7 +361,7 @@ To add file daemon on Bareos server you could define the next variables:
 | add_component_tls_enable          | False     | Use TLS to connect between storage and server.                    |
 | add_component_server              | 127.0.0.1 | Bareos server IP address, hostname or inventory item to delegate. |
 
-#### Database related parameters:
+#### Database related parameters
 
 The most useful settings are stored in:
 
