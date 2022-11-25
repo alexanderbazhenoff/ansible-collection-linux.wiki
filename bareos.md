@@ -7,24 +7,24 @@ Normally this role is for the next cases:
 - Typical installation of Bareos director using PostgreSQL, Bareos Web UI using Apache, Bareos storage and Bareos
 file daemon on the same host and upload predefined configs to `/etc` (optional, see 
 [**bareos_configs_to_copy** variable](#role-variables)). This type of installation is the most ready-to-use (see
-[example playbook](#-install-bareos-director-web-ui-storage-file-daemon-on-the-same-host) for details).
+[example playbook](#install-bareos-director-web-ui-storage-file-daemon-on-the-same-host) for details).
 - Make client user profile to access Bareos Web UI (see
-[example playbook](#-make-client-user-profile-to-access-bareos-web-ui) for details).
+[example playbook](#make-client-user-profile-to-access-bareos-web-ui) for details).
 - Typical installation of Bareos filedaemon and add them to Bareos director. This type of installation is also
 ready-to-use (check see [**role_action**](#role-variables) variable description and
-[example playbook](#-install-bareos-file-daemon-and-add-to-server) for details).
+[example playbook](#install-bareos-file-daemon-and-add-to-server) for details).
 - Install list of additional Bareos packages, e.g: bareos-traymonitor (optional, see 
-[example playbook](#-install-bareos-components-with-additional-list-of-packages)). No additional custom settings for
+[example playbook](#install-bareos-components-with-additional-list-of-packages)). No additional custom settings for
 these components will be performed running this role, just default installation(s).
 - Uninstall Bareos components: Bareos Director, Bareos UI, Bareos Director, Bareos Storage (check
-[example playbook](#-uninstall-bareos-component) for details).
+[example playbook](#uninstall-bareos-component) for details).
 - Copy Bareos configs without components re-install (see [example playbook](#-copy-bareos-configs-without-reinstall)).
 
 Additional usage scenarios:
 
 - Installation of Bareos director using PostgreSQL, Bareos Web UI using Apache, Bareos storage and bareos file daemon on
 the same host, but without database (see 
-[example](#-install-bareos-with-pre-installed-database-and-copy-pre-defined-configs)). So you can preinstall database
+[example](#install-bareos-with-pre-installed-database-and-copy-pre-defined-configs)). So you can preinstall database
 first.
 - Installation of Bareos Web UI (e.g. connect to Bareos director on onther host). This usage scenario without Web UI
 pre-configuration, but you can upload additional predefined configs to `/etc` (optional, see 
