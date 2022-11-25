@@ -1,5 +1,3 @@
-bareos
-======
 This role installs and configure [Bareos](https://www.bareos.com/) and required third-party components.
 
 Specification
@@ -9,24 +7,24 @@ Normally this role is for the next cases:
 - Typical installation of Bareos director using PostgreSQL, Bareos Web UI using Apache, Bareos storage and Bareos
 file daemon on the same host and upload predefined configs to `/etc` (optional, see 
 [**bareos_configs_to_copy** variable](#role-variables)). This type of installation is the most ready-to-use (see
-[example playbook](#1-install-bareos-director-web-ui-storage-file-daemon-on-the-same-host) for details).
+[example playbook](#-install-bareos-director-web-ui-storage-file-daemon-on-the-same-host) for details).
 - Make client user profile to access Bareos Web UI (see
-[example playbook](#2-make-client-user-profile-to-access-bareos-web-ui) for details).
+[example playbook](#-make-client-user-profile-to-access-bareos-web-ui) for details).
 - Typical installation of Bareos filedaemon and add them to Bareos director. This type of installation is also
 ready-to-use (check see [**role_action**](#role-variables) variable description and
-[example playbook](#3-install-bareos-file-daemon-and-add-to-server) for details).
+[example playbook](#-install-bareos-file-daemon-and-add-to-server) for details).
 - Install list of additional Bareos packages, e.g: bareos-traymonitor (optional, see 
-[example playbook](#4-install-bareos-components-with-additional-list-of-packages)). No additional custom settings for
+[example playbook](#-install-bareos-components-with-additional-list-of-packages)). No additional custom settings for
 these components will be performed running this role, just default installation(s).
 - Uninstall Bareos components: Bareos Director, Bareos UI, Bareos Director, Bareos Storage (check
-[example playbook](#5-uninstall-bareos-component) for details).
-- Copy Bareos configs without components re-install (see [example playbook](#7-copy-bareos-configs-without-reinstall)).
+[example playbook](#-uninstall-bareos-component) for details).
+- Copy Bareos configs without components re-install (see [example playbook](#-copy-bareos-configs-without-reinstall)).
 
 Additional usage scenarios:
 
 - Installation of Bareos director using PostgreSQL, Bareos Web UI using Apache, Bareos storage and bareos file daemon on
 the same host, but without database (see 
-[example](#6-install-bareos-with-pre-installed-database-and-copy-pre-defined-configs)). So you can preinstall database
+[example](#-install-bareos-with-pre-installed-database-and-copy-pre-defined-configs)). So you can preinstall database
 first.
 - Installation of Bareos Web UI (e.g. connect to Bareos director on onther host). This usage scenario without Web UI
 pre-configuration, but you can upload additional predefined configs to `/etc` (optional, see 
@@ -78,7 +76,7 @@ director with already pre-installed database. You can also copy predefined confi
 database, or mariadb/mysql for older version of Bareos (I am happy not supported anymore because of lots of tuning to
 speed up).
 
-#### 1. Install Bareos Director, Web UI, Storage, File daemon on the same host
+#### Install Bareos Director, Web UI, Storage, File daemon on the same host
 
     - hosts: all
       become: True
@@ -96,7 +94,7 @@ speed up).
             init_bareos_database: "{{ (ansible_distribution == 'CentOS') }}"
             postgresql_version: 14
 
-#### 2. Make client user profile to access Bareos Web UI
+#### Make client user profile to access Bareos Web UI
 
     - hosts: bareos_server_host
       become: True
@@ -141,7 +139,7 @@ If you wish to prompt user and password during playbook execution:
             webui_profile: webui-admin
             webui_tls_enable: False
 
-#### 3. Install Bareos file daemon and add to server
+#### Install Bareos file daemon and add to server
 
 To install client then add them to server you can use separate groups for client(s) and server(s) in ansible inventory
 file, e.g:
@@ -179,7 +177,7 @@ and ansible playbook like:
             debug_mode: True
           when: inventory_hostname in groups["clients"]
 
-#### 4. Install Bareos components with additional list of packages
+#### Install Bareos components with additional list of packages
 
     - hosts: all
       become: True
@@ -219,7 +217,7 @@ The example belows shows how to install client with only
 If the list (`install_additional_bareos_packages` variable) is empty Nothing will be installed additionally together
 with Bareos components.
 
-#### 5. Uninstall Bareos component
+#### Uninstall Bareos component
 
 You can uninstall Bareos file daemon (fd), Bareos Storage Daemon (sd), Bareos director (dir), Bareos Web UI (webui)
 separately using `bareos_components` variable. The next example shows how to uninstall Bareos Storage Daemon from
@@ -239,7 +237,7 @@ the host(s):
             bareos_components: sd
             role_action: uninstall
 
-#### 6. Install Bareos with pre-installed database and copy pre-defined configs
+#### Install Bareos with pre-installed database and copy pre-defined configs
 
 The next example shows how to skip PostgreSQL installation and copy Bareos director configs from `files` folder of this
 role. Put your director configs to `files` folder of this role then run:
@@ -271,7 +269,7 @@ If you with to use Bareos with already preinstalled sqlite change set:
             use_postgresql: False
             preinstalled_postgresql: True
 
-#### 7. Copy Bareos configs without reinstall
+#### Copy Bareos configs without reinstall
 
 You can upload configs to already installed Bareos without comonents re-install, but you need to set what component(s)
 should be restarted to apply configuration change in `bareos_components` variable. The example belows shows how to apply
