@@ -13,7 +13,7 @@ components, adds Bareos file daemons to Bareos server, create user profiles and 
 - Uninstall Bareos components;
 - Copy already predefined configs to `/etc/bareos` directory.
 
-Find more at [wiki page](/bareos).
+Find more at [wiki page](/wiki/bareos).
 
 #### lxcfs
 
