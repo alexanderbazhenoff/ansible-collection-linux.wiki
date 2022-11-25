@@ -1,16 +1,30 @@
 An ansible collection with linux-related roles to perform various setups.
 
-## Ansible Roles
+## Project content
 
-- [**lxcfs**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos): Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
+#### bareos
+
+[**bareos**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/lxcfs) - Installs and configures [Bareos](https://www.bareos.com/) and third-party
+components, adds Bareos file daemons to Bareos server, create user profiles and uploads configs to Bareos host:
+
+- Typical installation of all Bareos components on the single host with PostgreSQL installation or already preinstalled;
+- Typical installation of Bareos file daemon and add them to Bareos server;
+- Typical installation of Web UI with Apache2 web server and (optionally) create user pofile to access;
+- Uninstall Bareos components;
+- Copy already predefined configs to `/etc/bareos` directory.
+
+Find more at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos).
+
+#### lxcfs
+
+[**lxcfs**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos): Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
 [**lxcfs**](https://linuxcontainers.org/lxcfs/introduction/) on linux system.
 
-- [**zabbix_agent**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos) - Installs zabbix agent and configures them for services,
-apps and platform autodiscovery on
-[Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side).
+#### zabbix agent
 
-- [**bareos**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/lxcfs) - Installs and configures [Bareos](https://www.bareos.com/) and third-party
-components, adds Bareos file daemons to Bareos server, create user profiles and uploads configs to Bareos host.
+[**zabbix_agent**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos) - Installs zabbix agent and configures them for services,
+apps and platform autodiscovery on
+[Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side). Configure tags for discovery of: mysql, postgresql, bareos, nginx, apache, isc-dhcp-server, memcached, virtualization, containerization, baremetal platforms vendors and many more.
 
 
 ## Installation
