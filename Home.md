@@ -17,12 +17,12 @@ Find more at [wiki page](/wiki/bareos).
 
 #### lxcfs
 
-[**lxcfs**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/lxcfs): Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
+[**lxcfs**](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/lxcfs): Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
 [**lxcfs**](https://linuxcontainers.org/lxcfs/introduction/) on linux system. More info at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/lxcfs).
 
 #### zabbix agent
 
-[**zabbix_agent**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/zabbix-agent) - Installs zabbix agent and configures them for services,
+[**zabbix_agent**](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent) - Installs zabbix agent and configures them for services,
 apps and platform autodiscovery on
 [Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side).
 
