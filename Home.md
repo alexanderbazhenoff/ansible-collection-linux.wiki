@@ -17,14 +17,18 @@ Find more at [wiki page](https://github.com/alexanderbazhenoff/ansible-collectio
 
 #### lxcfs
 
-[**lxcfs**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos): Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
-[**lxcfs**](https://linuxcontainers.org/lxcfs/introduction/) on linux system.
+[**lxcfs**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/lxcfs): Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
+[**lxcfs**](https://linuxcontainers.org/lxcfs/introduction/) on linux system. More info at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/lxcfs).
 
 #### zabbix agent
 
-[**zabbix_agent**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos) - Installs zabbix agent and configures them for services,
+[**zabbix_agent**](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/zabbix-agent) - Installs zabbix agent and configures them for services,
 apps and platform autodiscovery on
-[Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side). Configure tags for discovery of: mysql, postgresql, bareos, nginx, apache, isc-dhcp-server, memcached, virtualization, containerization, baremetal platforms vendors and many more.
+[Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side).
+
+Configure tags for discovery of: mysql, postgresql, bareos, nginx, apache, isc-dhcp-server, memcached, virtualization, containerization, baremetal platforms vendors and many more.
+
+More info at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/zabbix-agent).
 
 
 ## Installation
