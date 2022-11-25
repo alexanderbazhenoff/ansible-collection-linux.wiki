@@ -390,6 +390,3 @@ URL prefix for apt repo.
 - **init_bareos_database** *[Default: False]*: Call database and tables creation scripts. Required for old versions of
 Bareos or CentOS, because install scripts inside the packages are different.
 
-License
--------
-MIT-0
