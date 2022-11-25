@@ -4,7 +4,7 @@ An ansible collection with linux-related roles to perform various setups.
 
 #### bareos
 
-[**bareos**](roles/bareos) - Installs and configures [Bareos](https://www.bareos.com/) and third-party
+[**bareos**](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/bareos) - Installs and configures [Bareos](https://www.bareos.com/) and third-party
 components, adds Bareos file daemons to Bareos server, create user profiles and uploads configs to Bareos host:
 
 - Typical installation of all Bareos components on the single host with PostgreSQL installation or already preinstalled;
@@ -13,7 +13,7 @@ components, adds Bareos file daemons to Bareos server, create user profiles and 
 - Uninstall Bareos components;
 - Copy already predefined configs to `/etc/bareos` directory.
 
-Find more at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/bareos).
+Find more at [wiki page](/bareos).
 
 #### lxcfs
 
