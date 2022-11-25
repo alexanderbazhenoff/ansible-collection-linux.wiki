@@ -1,5 +1,3 @@
-zabbix_agent
-=========
 This role installs zabbix agent and configures them for services, apps and platform autodiscovery on
 [Zabbix Server side](#setup-on-zabbix-server-side).
 
@@ -283,6 +281,3 @@ fi
 ```
 You can also make your custom restart script based on config changes (using diff or whatever). This is just a concept.
 
-License
--------
-MIT-0
