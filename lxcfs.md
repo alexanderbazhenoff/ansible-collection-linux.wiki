@@ -1,5 +1,3 @@
-lxcfs
-=====
 Installs [lxc](https://linuxcontainers.org/lxc/introduction/) or
 [lxcfs](https://linuxcontainers.org/lxcfs/introduction/) on linux system.
 
@@ -75,7 +73,3 @@ addresses should look like:
               lxc.start.delay = 8
 
 In this case `lxc_append_default_config` will append to all new created containers configs.
-
-License
--------
-MIT-0
