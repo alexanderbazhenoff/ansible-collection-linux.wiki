@@ -1,3 +1,5 @@
+bareos
+======
 This role installs and configure [Bareos](https://www.bareos.com/) and required third-party components.
 
 Specification
@@ -7,24 +9,24 @@ Normally this role is for the next cases:
 - Typical installation of Bareos director using PostgreSQL, Bareos Web UI using Apache, Bareos storage and Bareos
 file daemon on the same host and upload predefined configs to `/etc` (optional, see 
 [**bareos_configs_to_copy** variable](#role-variables)). This type of installation is the most ready-to-use (see
-[example playbook](#install-bareos-director-web-ui-storage-file-daemon-on-the-same-host) for details).
-- Make client user profile to access Bareos Web UI (see
-[example playbook](#make-client-user-profile-to-access-bareos-web-ui) for details).
+[example playbook](#1-install-bareos-director-web-ui-storage-file-daemon-on-the-same-host) for details).
+- Create or revoke user profile to access Bareos Web UI (see
+[example playbook](#2-make-client-user-profile-to-access-bareos-web-ui) for details).
 - Typical installation of Bareos filedaemon and add them to Bareos director. This type of installation is also
 ready-to-use (check see [**role_action**](#role-variables) variable description and
-[example playbook](#install-bareos-file-daemon-and-add-to-server) for details).
+[example playbook](#3-install-bareos-file-daemon-and-add-to-server) for details).
 - Install list of additional Bareos packages, e.g: bareos-traymonitor (optional, see 
-[example playbook](#install-bareos-components-with-additional-list-of-packages)). No additional custom settings for
+[example playbook](#4-install-bareos-components-with-additional-list-of-packages)). No additional custom settings for
 these components will be performed running this role, just default installation(s).
 - Uninstall Bareos components: Bareos Director, Bareos UI, Bareos Director, Bareos Storage (check
-[example playbook](#uninstall-bareos-component) for details).
-- Copy Bareos configs without components re-install (see [example playbook](#-copy-bareos-configs-without-reinstall)).
+[example playbook](#5-uninstall-bareos-component) for details).
+- Copy Bareos configs without components re-install (see [example playbook](#7-copy-bareos-configs-without-reinstall)).
 
 Additional usage scenarios:
 
 - Installation of Bareos director using PostgreSQL, Bareos Web UI using Apache, Bareos storage and bareos file daemon on
 the same host, but without database (see 
-[example](#install-bareos-with-pre-installed-database-and-copy-pre-defined-configs)). So you can preinstall database
+[example](#6-install-bareos-with-pre-installed-database-and-copy-pre-defined-configs)). So you can preinstall database
 first.
 - Installation of Bareos Web UI (e.g. connect to Bareos director on onther host). This usage scenario without Web UI
 pre-configuration, but you can upload additional predefined configs to `/etc` (optional, see 
@@ -76,7 +78,7 @@ director with already pre-installed database. You can also copy predefined confi
 database, or mariadb/mysql for older version of Bareos (I am happy not supported anymore because of lots of tuning to
 speed up).
 
-#### Install Bareos Director, Web UI, Storage, File daemon on the same host
+#### 1. Install Bareos Director, Web UI, Storage, File daemon on the same host
 
     - hosts: all
       become: True
@@ -94,7 +96,7 @@ speed up).
             init_bareos_database: "{{ (ansible_distribution == 'CentOS') }}"
             postgresql_version: 14
 
-#### Make client user profile to access Bareos Web UI
+#### 2. Make client user profile to access Bareos Web UI
 
     - hosts: bareos_server_host
       become: True
@@ -115,6 +117,9 @@ speed up).
 
 You can set `webui-admin`, `operator`, `webui-limited` or `webui-readonly` access level (webui_profile)  
 [your profile needs](https://docs.bareos.org/IntroductionAndTutorial/BareosWebui.html#access-control-configuration).
+For revoke access replace the next line:
+
+            role_action: access
 
 If you wish to prompt user and password during playbook execution:
 
@@ -139,7 +144,7 @@ If you wish to prompt user and password during playbook execution:
             webui_profile: webui-admin
             webui_tls_enable: False
 
-#### Install Bareos file daemon and add to server
+#### 3. Install Bareos file daemon and add to server
 
 To install client then add them to server you can use separate groups for client(s) and server(s) in ansible inventory
 file, e.g:
@@ -177,7 +182,7 @@ and ansible playbook like:
             debug_mode: True
           when: inventory_hostname in groups["clients"]
 
-#### Install Bareos components with additional list of packages
+#### 4. Install Bareos components with additional list of packages
 
     - hosts: all
       become: True
@@ -217,7 +222,7 @@ The example belows shows how to install client with only
 If the list (`install_additional_bareos_packages` variable) is empty Nothing will be installed additionally together
 with Bareos components.
 
-#### Uninstall Bareos component
+#### 5. Uninstall Bareos component
 
 You can uninstall Bareos file daemon (fd), Bareos Storage Daemon (sd), Bareos director (dir), Bareos Web UI (webui)
 separately using `bareos_components` variable. The next example shows how to uninstall Bareos Storage Daemon from
@@ -237,7 +242,7 @@ the host(s):
             bareos_components: sd
             role_action: uninstall
 
-#### Install Bareos with pre-installed database and copy pre-defined configs
+#### 6. Install Bareos with pre-installed database and copy pre-defined configs
 
 The next example shows how to skip PostgreSQL installation and copy Bareos director configs from `files` folder of this
 role. Put your director configs to `files` folder of this role then run:
@@ -269,7 +274,7 @@ If you with to use Bareos with already preinstalled sqlite change set:
             use_postgresql: False
             preinstalled_postgresql: True
 
-#### Copy Bareos configs without reinstall
+#### 7. Copy Bareos configs without reinstall
 
 You can upload configs to already installed Bareos without comonents re-install, but you need to set what component(s)
 should be restarted to apply configuration change in `bareos_components` variable. The example belows shows how to apply
@@ -297,7 +302,7 @@ bareos-dir, bareos-sd, bareos-fd and Bareos Web UI (by restart Apache web server
 Role Variables
 --------------
 
-#### Main role variables
+#### Main role variables:
 
 - **role_action** *[Default: install, possible values: install/uninstall/access/add_client/copy_configs]*: Role action
 to be performed: install or uninstall Bareos components, create user profile to access Bareos Web UI (access), add
@@ -314,11 +319,11 @@ install.
 (for example, if you with to use local or another repo).
 - **debug_mode** *[Default: False]*: Verbose output.
 
-#### Firewall related variables
+#### Firewall related variables:
 
 - **firewall_control** *[Default: True]*: Add firewall rules for firewalld and ufw.
 
-#### Bareos related variables
+#### Bareos related variables:
 
 - **cleanup_storage_files** *[Default: True]*: Cleanup Bareos storage files on install or uninstall. Please keep in mind
 these files are useless without an indexes stored in the database.
@@ -359,9 +364,10 @@ To add file daemon on Bareos server you could define the next variables:
 | add_component_password            | ''        | Password to connect with (leave '' to generate random password).  |
 | add_component_password_gen_length | 16        | Length of the password to generate.                               |
 | add_component_tls_enable          | False     | Use TLS to connect between storage and server.                    |
+| add_component_max_jobs            | 1         | Maximum concurrent jobs on avalialable on file daemon.            |
 | add_component_server              | 127.0.0.1 | Bareos server IP address, hostname or inventory item to delegate. |
 
-#### Database related parameters
+#### Database related parameters:
 
 The most useful settings are stored in:
 
@@ -389,3 +395,7 @@ URL prefix for apt repo.
 - **postgresql_become_user: postgres** *[Default: postgres]*: PostgreSQL become user to init Bareos database.
 - **init_bareos_database** *[Default: False]*: Call database and tables creation scripts. Required for old versions of
 Bareos or CentOS, because install scripts inside the packages are different.
+
+License
+-------
+MIT-0
