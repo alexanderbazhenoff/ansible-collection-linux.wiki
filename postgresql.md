@@ -1040,7 +1040,3 @@ client. Is available from PostgreSQL version 9.6. Uses only with *slot_type=phys
 * (2) This parameter does not apply to physical slots. It will be ignored with *slot_type=physical*. If wasn't set 
 (ommited) *"test_decoding"* will be set by default.
 
-License
--------
-
-MIT-0
