@@ -20,7 +20,7 @@ details).
 firewall rules during uninstall.
 - Configure `pg_hba.conf` on already installed database instance (see [example playbook tasks](#3-configure-pghbaconf)).
 - Configure `postgresql.conf` on already installed database instance 
-([example playboo tasks](#4-configure-postgresqlconf)).
+([example playbook tasks](#4-configure-postgresqlconf)).
 
 Limitations:
 
@@ -41,6 +41,8 @@ Requirements
 ------------
 
 - Any LTS version of Ubuntu. Any version of Debian, RHEL, Centos, Fedora, Oracle Linux and Alpine Linux.
+- Before you run this role on Alpine Linux set your `/etc/apk/repositories` manually (read
+[documentation](https://wiki.alpinelinux.org/wiki/Repositories)).
 
 Dependencies
 ------------
@@ -79,7 +81,7 @@ while uninstall the same version playbook tasks should look like:
 
 Role checks that specified version of PostgreSQL server is available for your Linux distribution: if this version is not
 available this will install default version from your distribution repositories or from dnf modules. If you wish install
-PostgreSQL of default version for your linux destribution set `postgresql_recommended_version: True`:
+PostgreSQL of default version for your linux distribution set `postgresql_recommended_version: True`:
 
         - name: "Install PostgreSQL of default version for your linux destribution"
           ansible.builtin.include_role:
@@ -834,10 +836,16 @@ server instance is not available for your Linux distribution (e.g. check
 [RedHat repository](https://www.postgresql.org/download/linux/redhat/)).
 
 * (2) List of additional PostgreSQL related packages, e.g: 'postgresql-contrib' or 'postgresql14-contrib' for
-`postgresql_version_force = True` (explore what packages available [here](https://www.postgresql.org/download/linux/)).
-There is no automated version handling, include them in the package names.
+`postgresql_recommended_version: False` (explore what packages available
+[here](https://www.postgresql.org/download/linux/)). There is no automated version handling in this list, include 
+versions in package names.
 
 ### PostgreSQL server (or database instance) parameters:
+
+* **postgresql_default_timezone**. PostgreSQL timezone. Required for PostgreSQL v14+, especially for init server
+instance data directory on Alpine Linux. You can change it later, e.g: `SET TIME ZONE 'America/Montreal';` and/or add:
+`timezone: 'America/Montreal'` to `postgresql_conf` dict variable (See also a
+[list of timezone names](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)). Defaults: 'Europe/Moscow'
 
 * **postgresql_conf** (dict). Parameters from postgresql.conf with the same name here (see
 [documentation](https://www.postgresql.org/docs/current/config-setting.html)). Double quotes to keep single 
@@ -934,13 +942,13 @@ Defaults:
  | ca_cert         | optional  | ''      | Specifies the name of a file containing SSL certificate authority (CA) (6)   |
  | trust_input     | optional  | True    | It makes sense only when SQL injections through the options are possible (7) |
 
-* (1) Collation order (LC_COLLATE) to use in the database must match collation order of template database unless 
+* (1) Collation order (`LC_COLLATE`) to use in the database must match collation order of template database unless 
 `template0` is used as template.
 * (2) The tablespace to set for the database (see
 [documentation](https://www.postgresql.org/docs/current/sql-alterdatabase.html)). If you want to move the database back
-to the default tablespace, explicitly set this to pg_default.
-* (3) Additional arguments for pg_dump or restore program (pg_restore or psql, depending on target's format). Used when
-role_action is `dump` or `restore`.
+to the default tablespace, explicitly set this to `pg_default`.
+* (3) Additional arguments for pg_dump or restore program (`pg_restore` or `psql`, depending on target's format). Used
+when role_action is `dump` or `restore`.
 * (4) Cannot be used with dump-file-format-related arguments like `–format=d`.
 * (5) Determines whether or with what priority a secure SSL TCP/IP connection will be negotiated with the server. See
 [libpq-ssl documentation] for more information on the modes. Default of `prefer` matches libpq default. Choices:
@@ -1035,8 +1043,12 @@ Defaults:
 
 * (1) Optional parameter that when `True` specifies that the LSN for this replication slot be reserved immediately,
 otherwise the default, `False`, specifies that the LSN is reserved on the first connection from a streaming replication
-client. Is available from PostgreSQL version 9.6. Uses only with *slot_type=physical*. Mutually exclusive with 
+client. Is available from PostgreSQL version 9.6. Uses only with `slot_type=physical`. Mutually exclusive with 
 *slot_type=logical*.
-* (2) This parameter does not apply to physical slots. It will be ignored with *slot_type=physical*. If wasn't set 
-(ommited) *"test_decoding"* will be set by default.
+* (2) This parameter does not apply to physical slots. It will be ignored with `slot_type=physical`. If wasn't set 
+(omitted) `"test_decoding"` will be set by default.
 
+License
+-------
+
+MIT-0

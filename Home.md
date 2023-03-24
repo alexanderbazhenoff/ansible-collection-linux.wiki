@@ -45,7 +45,8 @@ Installs zabbix agent and configures them for services,
 apps and platform autodiscovery on
 [Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side).
 
-Configure tags for discovery of: mysql, postgresql, bareos, nginx, apache, isc-dhcp-server, memcached, virtualization, containerization, baremetal platforms vendors and many more.
+Configure tags for discovery of: mysql, postgresql, Bareos, nginx, apache, isc-dhcp-server, memcached, virtualization,
+containerization, baremetal platforms vendors and many more.
 
 More info at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/zabbix-agent).
 
@@ -105,4 +106,5 @@ Thank you.
 
 ## License
 
-This Source Code Form is subject to the terms of the [MIT-0](https://github.com/alexanderbazhenoff/ansible-collection-linux/blob/main/LICENSE) license.
+This Source Code Form is subject to the terms of the 
+[MIT-0](https://github.com/alexanderbazhenoff/ansible-collection-linux/blob/main/LICENSE) license.
