@@ -45,8 +45,8 @@ Installs zabbix agent and configures them for services,
 apps and platform autodiscovery on
 [Zabbix Server side](https://github.com/alexanderbazhenoff/ansible-collection-linux/tree/main/roles/zabbix_agent#setup-on-zabbix-server-side).
 
-Configure tags for discovery of: mysql, postgresql, Bareos, nginx, apache, isc-dhcp-server, memcached, 
-virtualization, containerization, baremetal platforms vendors and many more.
+Configure tags for discovery of: mysql, postgresql, Bareos, nginx, apache, isc-dhcp-server, memcached, virtualization,
+containerization, baremetal platforms vendors and many more.
 
 More info at [wiki page](https://github.com/alexanderbazhenoff/ansible-collection-linux/wiki/zabbix-agent).
 
@@ -94,8 +94,7 @@ ansible-galaxy collection install $(ls -1 | grep ".tar.gz")
 
 1. Create inventory and create playbook files. Include these roles into your playbook. These roles include example
 playbooks and inventory files already. You can also find usage examples in readme files or `/example` sub-folders.
-2. If you like it please vote on 
-[ansible galaxy page](https://galaxy.ansible.com/ui/repo/published/alexanderbazhenoff/linux/).
+2. If you like it please vote on [ansible galaxy page](https://galaxy.ansible.com/alexanderbazhenoff/linux).
 3. If you found an issue please submit [here](https://github.com/alexanderbazhenoff/ansible-collection-linux/issues)
 with detailed information, e.g:
 - Playbook and parameters which the role was included with.
